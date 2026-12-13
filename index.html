@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>化學元素週期表 Pro｜118 元素</title>
+<meta name="description" content="118 個化學元素的互動週期表：分類篩選、溫度狀態、電子殼層、比較與測驗。">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC",sans-serif;background:#0b1020;color:#e8ecf8}
+a{color:#8fd0ff}header{padding:22px 16px 10px;max-width:1280px;margin:auto}
+h1{margin:0;font-size:clamp(26px,5vw,42px);letter-spacing:.02em}h1 .pro{background:linear-gradient(90deg,#ffd166,#ff7b9c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#aab4d4;margin:8px 0 0;line-height:1.6}.wrap{max-width:1280px;margin:auto;padding:12px 16px 40px}
+.card{background:#141b33;border:1px solid #26315c;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input,select,button{font:inherit;border-radius:10px;border:1px solid #3a4780;background:#0e1430;color:#e8ecf8;padding:9px 12px}
+button{cursor:pointer;background:#22306b}button:hover{background:#2c3f8c}button.primary{background:#4f6df5;border-color:#4f6df5;color:#fff}
+input[type=search]{flex:1 1 220px}input[type=range]{flex:1 1 200px;accent-color:#ffd166;padding:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border-radius:999px;padding:6px 12px;font-size:14px;border:2px solid transparent;color:#10131f;font-weight:600}
+.chip[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px #4f6df5}
+.scroll{overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.grid{display:grid;grid-template-columns:repeat(18,minmax(52px,1fr));gap:4px;min-width:1020px}
+.el{position:relative;border:0;border-radius:8px;padding:5px 3px 6px;min-height:58px;color:#12152a;text-align:center;cursor:pointer;transition:transform .08s,opacity .15s}
+.el:hover{transform:translateY(-2px);outline:2px solid #fff}
+.el .z{position:absolute;top:3px;left:5px;font-size:10px;opacity:.75}.el .sym{font-size:19px;font-weight:800;line-height:1.15;margin-top:7px}
+.el .zh{font-size:12px}.el .mass{font-size:9px;opacity:.7}
+.el.dim{opacity:.13}.el.hit{outline:3px solid #ffd166}.el.selected{outline:3px solid #fff}
+.el.st-gas{box-shadow:inset 0 0 0 2px rgba(255,255,255,.0)}
+.placeholder{display:flex;align-items:center;justify-content:center;border:1px dashed #4a5796;border-radius:8px;color:#93a2d8;font-size:12px;min-height:58px;text-align:center;padding:4px}
+.gaplabel{grid-column:1/19;color:#93a2d8;font-size:13px;padding:8px 2px 0}
+.statebar{display:flex;gap:14px;flex-wrap:wrap;color:#c6cfee;font-size:14px;margin-top:10px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.detail{display:grid;grid-template-columns:1fr;gap:16px}@media(min-width:820px){.detail{grid-template-columns:300px 1fr}}
+.bigbox{border-radius:14px;padding:18px;color:#12152a;text-align:center}.bigbox .sym{font-size:64px;font-weight:900;line-height:1}
+.bigbox .zh{font-size:26px;font-weight:700}.bigbox .en{opacity:.75}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #26315c;padding:8px;text-align:left;vertical-align:top}th{color:#9fb0e8;width:34%;font-weight:600}
+.shellwrap{text-align:center}.shellwrap svg{max-width:280px;width:100%;height:auto}
+.cols{display:grid;gap:14px}@media(min-width:820px){.cols{grid-template-columns:1fr 1fr}}
+.opts{display:grid;gap:10px;margin-top:12px}@media(min-width:640px){.opts{grid-template-columns:1fr 1fr}}
+.opts button{text-align:left;padding:14px}.opts button.correct{background:#1e7d4f;border-color:#2ecc71}.opts button.wrong{background:#8c2b3a;border-color:#ff7b9c}
+.muted{color:#aab4d4;line-height:1.7}.score{font-weight:700;color:#ffd166}
+footer{max-width:1280px;margin:auto;padding:0 16px 34px;color:#8d99c4;font-size:13px;line-height:1.7}
+.badge{display:inline-block;background:#22306b;border-radius:999px;padding:2px 10px;font-size:13px;margin-right:6px}
+</style></head><body>
+<header><h1>🧪 化學元素週期表 <span class="pro">Pro</span></h1>
+<p class="sub">全部 118 個元素：點任一元素看電子殼層與小知識，用溫度滑桿看固／液／氣變化，還能比較兩個元素、挑戰小測驗。手機上表格可左右滑動。</p></header>
+<main class="wrap">
+<section class="card" aria-label="搜尋與篩選">
+<div class="controls">
+<input type="search" id="search" placeholder="搜尋：符號（Fe）、中文名（鐵）、英文（iron）或原子序（26）" aria-label="搜尋元素">
+<button id="clearBtn" type="button">清除篩選</button>
+<span id="count" class="badge" aria-live="polite"></span>
+</div>
+<div class="legend" id="legend" aria-label="分類圖例與篩選"></div>
+<div class="controls" style="margin-top:16px">
+<label for="temp"><strong>🌡️ 溫度</strong></label>
+<input type="range" id="temp" min="-273" max="3500" step="1" value="25">
+<strong id="tempVal">25°C</strong>
+<button type="button" data-temp="-200">-200°C</button><button type="button" data-temp="25">室溫 25°C</button>
+<button type="button" data-temp="1000">1000°C</button><button type="button" data-temp="3000">3000°C</button>
+<label><input type="checkbox" id="tempMode"> 以狀態著色（取代分類色）</label>
+</div>
+<div class="statebar" id="stateCounts"></div>
+<p class="muted" style="margin:8px 0 0">狀態依熔點／沸點（常壓）估算；熔沸點未知的超重元素顯示為「未知」。碳等會昇華的元素為近似處理。</p>
+</section>
+
+<section class="card"><div class="scroll"><div class="grid" id="grid" role="grid" aria-label="元素週期表"></div></div></section>
+
+<section class="card" id="detailCard" aria-live="polite"><h2 style="margin-top:0">元素詳情</h2><div class="detail" id="detail"></div></section>
+
+<div class="cols">
+<section class="card"><h2 style="margin-top:0">⚖️ 比較兩個元素</h2>
+<div class="controls"><select id="cmpA" aria-label="比較元素 A"></select><span>vs</span><select id="cmpB" aria-label="比較元素 B"></select></div>
+<div id="compareOut" style="margin-top:12px"></div></section>
+
+<section class="card"><h2 style="margin-top:0">🎯 元素小測驗</h2>
+<div class="controls"><select id="quizMode" aria-label="測驗模式">
+<option value="sym2name">符號 → 名稱</option><option value="name2sym">名稱 → 符號</option><option value="sym2z">符號 → 原子序</option>
+</select><button id="quizStart" class="primary" type="button">開始／下一題</button><span class="score" id="quizScore">得分 0 / 0</span></div>
+<div id="quizBox"><p class="muted">按「開始」出題，四選一。題目從前 40 個常見元素抽出。</p></div></section>
+</div>
+</main>
+<footer><strong>免責聲明：</strong>本頁為教育與資訊用途的靜態網站，元素性質（原子量、熔沸點、發現年份等）為常用近似值，超重元素的性質多為預測或未知；電子組態採常見基態寫法。進行實驗、教學引用或專業工作前，請查閱 IUPAC、CRC Handbook 等權威來源，並遵守實驗室安全規範。切勿依本頁資訊自行操作危險化學物質。</footer>
+<script>
+"use strict";
+const ELEMENTS=[{"z": 1, "sym": "H", "zh": "氫", "en": "Hydrogen", "mass": 1.008, "cat": "nonmetal", "group": 1, "period": 1, "x": 1, "y": 1, "melt": -259, "boil": -253, "disc": 1766, "state": "氣體", "uses": "燃料電池、火箭推進劑、氨與煉油工業的還原劑", "fact": "宇宙中最豐富的元素，太陽核心的核融合以氫為燃料。", "detailed": true}, {"z": 2, "sym": "He", "zh": "氦", "en": "Helium", "mass": 4.003, "cat": "noble", "group": 18, "period": 1, "x": 18, "y": 1, "melt": -272, "boil": -269, "disc": 1868, "state": "氣體", "uses": "低溫冷卻（超導磁鐵、MRI）、氣球與飛船、保護氣體", "fact": "沸點是所有元素中最低的，接近絕對零度仍不易凝固。", "detailed": true}, {"z": 3, "sym": "Li", "zh": "鋰", "en": "Lithium", "mass": 6.94, "cat": "alkali", "group": 1, "period": 2, "x": 1, "y": 2, "melt": 181, "boil": 1342, "disc": 1817, "state": "固體", "uses": "鋰離子電池、陶瓷與玻璃、藥物（碳酸鋰）", "fact": "最輕的金屬，密度約只有水的一半。", "detailed": true}, {"z": 4, "sym": "Be", "zh": "鈹", "en": "Beryllium", "mass": 9.012, "cat": "alkaline", "group": 2, "period": 2, "x": 2, "y": 2, "melt": 1287, "boil": 2469, "disc": 1798, "state": "固體", "uses": "航太輕合金、X 光窗、核反應爐中子反射", "fact": "粉塵有毒，加工需嚴格防護。", "detailed": true}, {"z": 5, "sym": "B", "zh": "硼", "en": "Boron", "mass": 10.81, "cat": "metalloid", "group": 13, "period": 2, "x": 13, "y": 2, "melt": 2075, "boil": 4000, "disc": 1808, "state": "固體", "uses": "硼矽酸鹽玻璃（耐熱玻璃）、清潔劑、半導體摻雜", "fact": "硼砂自古用於焊接與釉料。", "detailed": true}, {"z": 6, "sym": "C", "zh": "碳", "en": "Carbon", "mass": 12.011, "cat": "nonmetal", "group": 14, "period": 2, "x": 14, "y": 2, "melt": 3550, "boil": 3642, "disc": 0, "state": "固體", "uses": "燃料、鋼鐵、塑膠與有機化學、鑽石與石墨材料", "fact": "已知有機化合物都以碳為骨架，生命化學的核心。", "detailed": true}, {"z": 7, "sym": "N", "zh": "氮", "en": "Nitrogen", "mass": 14.007, "cat": "nonmetal", "group": 15, "period": 2, "x": 15, "y": 2, "melt": -210, "boil": -196, "disc": 1772, "state": "氣體", "uses": "氨與肥料、食品保鮮充氮、液氮冷凍", "fact": "約佔空氣體積的 78%，但多數生物無法直接利用氮氣。", "detailed": true}, {"z": 8, "sym": "O", "zh": "氧", "en": "Oxygen", "mass": 15.999, "cat": "nonmetal", "group": 16, "period": 2, "x": 16, "y": 2, "melt": -219, "boil": -183, "disc": 1774, "state": "氣體", "uses": "呼吸、燃燒與煉鋼、醫療供氧、火箭氧化劑", "fact": "地殼中含量最豐富的元素。", "detailed": true}, {"z": 9, "sym": "F", "zh": "氟", "en": "Fluorine", "mass": 18.998, "cat": "halogen", "group": 17, "period": 2, "x": 17, "y": 2, "melt": -220, "boil": -188, "disc": 1886, "state": "氣體", "uses": "鐵氟龍等氟聚合物、含氟牙膏、冷媒（受管制）", "fact": "電負度最高、反應性最強的非金屬。", "detailed": true}, {"z": 10, "sym": "Ne", "zh": "氖", "en": "Neon", "mass": 20.18, "cat": "noble", "group": 18, "period": 2, "x": 18, "y": 2, "melt": -249, "boil": -246, "disc": 1898, "state": "氣體", "uses": "霓虹燈與廣告燈管、雷射、冷卻", "fact": "通電時發出招牌的橘紅色光。", "detailed": true}, {"z": 11, "sym": "Na", "zh": "鈉", "en": "Sodium", "mass": 22.99, "cat": "alkali", "group": 1, "period": 3, "x": 1, "y": 3, "melt": 98, "boil": 883, "disc": 1807, "state": "固體", "uses": "食鹽（氯化鈉）、肥皂、鈉燈、化工原料", "fact": "金屬鈉遇水劇烈反應，必須存放在油中。", "detailed": true}, {"z": 12, "sym": "Mg", "zh": "鎂", "en": "Magnesium", "mass": 24.305, "cat": "alkaline", "group": 2, "period": 3, "x": 2, "y": 3, "melt": 650, "boil": 1090, "disc": 1755, "state": "固體", "uses": "輕合金（航太、汽車）、葉綠素中心、煙火與閃光粉", "fact": "燃燒時發出耀眼白光，早期攝影閃光燈就用鎂粉。", "detailed": true}, {"z": 13, "sym": "Al", "zh": "鋁", "en": "Aluminium", "mass": 26.982, "cat": "post", "group": 13, "period": 3, "x": 13, "y": 3, "melt": 660, "boil": 2519, "disc": 1825, "state": "固體", "uses": "飛機與汽車輕量化、罐頭與鋁箔、建材、電線", "fact": "地殼中含量最多的金屬，卻曾比金還貴，直到電解法出現。", "detailed": true}, {"z": 14, "sym": "Si", "zh": "矽", "en": "Silicon", "mass": 28.085, "cat": "metalloid", "group": 14, "period": 3, "x": 14, "y": 3, "melt": 1414, "boil": 3265, "disc": 1824, "state": "固體", "uses": "半導體晶片、太陽能電池、玻璃與水泥", "fact": "矽谷之名就來自矽；沙子主成分二氧化矽。", "detailed": true}, {"z": 15, "sym": "P", "zh": "磷", "en": "Phosphorus", "mass": 30.974, "cat": "nonmetal", "group": 15, "period": 3, "x": 15, "y": 3, "melt": 44, "boil": 281, "disc": 1669, "state": "固體", "uses": "肥料、火柴、DNA 與 ATP 的磷酸基", "fact": "白磷在空氣中會自燃並發光，「磷」字即來自發光意象。", "detailed": true}, {"z": 16, "sym": "S", "zh": "硫", "en": "Sulfur", "mass": 32.06, "cat": "nonmetal", "group": 16, "period": 3, "x": 16, "y": 3, "melt": 115, "boil": 445, "disc": 0, "state": "固體", "uses": "硫酸製造、橡膠硫化、火藥與藥物", "fact": "溫泉的「蛋臭味」常來自含硫化合物。", "detailed": true}, {"z": 17, "sym": "Cl", "zh": "氯", "en": "Chlorine", "mass": 35.45, "cat": "halogen", "group": 17, "period": 3, "x": 17, "y": 3, "melt": -102, "boil": -34, "disc": 1774, "state": "氣體", "uses": "自來水與泳池消毒、PVC 塑膠、漂白劑", "fact": "第一次世界大戰曾被用作化學武器，現為重要化工原料。", "detailed": true}, {"z": 18, "sym": "Ar", "zh": "氬", "en": "Argon", "mass": 39.948, "cat": "noble", "group": 18, "period": 3, "x": 18, "y": 3, "melt": -189, "boil": -186, "disc": 1894, "state": "氣體", "uses": "焊接保護氣、燈泡填充、雙層玻璃隔熱", "fact": "空氣中第三多的氣體，幾乎不與任何物質反應。", "detailed": true}, {"z": 19, "sym": "K", "zh": "鉀", "en": "Potassium", "mass": 39.098, "cat": "alkali", "group": 1, "period": 4, "x": 1, "y": 4, "melt": 63, "boil": 759, "disc": 1807, "state": "固體", "uses": "鉀肥、香蕉等食物中的電解質、肥皂", "fact": "人體神經訊號與心跳都需要鉀離子。", "detailed": true}, {"z": 20, "sym": "Ca", "zh": "鈣", "en": "Calcium", "mass": 40.078, "cat": "alkaline", "group": 2, "period": 4, "x": 2, "y": 4, "melt": 842, "boil": 1484, "disc": 1808, "state": "固體", "uses": "骨骼與牙齒、石灰與水泥、石膏", "fact": "人體含量最多的金屬元素。", "detailed": true}, {"z": 21, "sym": "Sc", "zh": "鈧", "en": "Scandium", "mass": 44.956, "cat": "transition", "group": 3, "period": 4, "x": 3, "y": 4, "melt": 1541, "boil": 2836, "disc": 1879, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 22, "sym": "Ti", "zh": "鈦", "en": "Titanium", "mass": 47.867, "cat": "transition", "group": 4, "period": 4, "x": 4, "y": 4, "melt": 1668, "boil": 3287, "disc": 1791, "state": "固體", "uses": "航太與醫療植入物、耐蝕合金、二氧化鈦白色顏料", "fact": "強度接近鋼、重量輕約 45%，且不易生鏽。", "detailed": true}, {"z": 23, "sym": "V", "zh": "釩", "en": "Vanadium", "mass": 50.942, "cat": "transition", "group": 5, "period": 4, "x": 5, "y": 4, "melt": 1910, "boil": 3407, "disc": 1801, "state": "固體", "uses": "高強度合金鋼、釩液流電池", "fact": "加入少量釩可大幅提升鋼的強度。", "detailed": true}, {"z": 24, "sym": "Cr", "zh": "鉻", "en": "Chromium", "mass": 51.996, "cat": "transition", "group": 6, "period": 4, "x": 6, "y": 4, "melt": 1907, "boil": 2671, "disc": 1797, "state": "固體", "uses": "不鏽鋼、電鍍、顏料", "fact": "不鏽鋼的抗鏽關鍵；紅寶石的紅色來自微量鉻。", "detailed": true}, {"z": 25, "sym": "Mn", "zh": "錳", "en": "Manganese", "mass": 54.938, "cat": "transition", "group": 7, "period": 4, "x": 7, "y": 4, "melt": 1246, "boil": 2061, "disc": 1774, "state": "固體", "uses": "鋼鐵脫氧與合金、乾電池", "fact": "人體必需微量元素，參與多種酵素。", "detailed": true}, {"z": 26, "sym": "Fe", "zh": "鐵", "en": "Iron", "mass": 55.845, "cat": "transition", "group": 8, "period": 4, "x": 8, "y": 4, "melt": 1538, "boil": 2861, "disc": 0, "state": "固體", "uses": "鋼鐵建材與機械、血紅素攜氧", "fact": "地核主要成分；磁性材料之王。", "detailed": true}, {"z": 27, "sym": "Co", "zh": "鈷", "en": "Cobalt", "mass": 58.933, "cat": "transition", "group": 9, "period": 4, "x": 9, "y": 4, "melt": 1495, "boil": 2927, "disc": 1735, "state": "固體", "uses": "鋰電池正極、超合金、藍色顏料、維生素 B12 中心", "fact": "鈷藍玻璃自古受珍視。", "detailed": true}, {"z": 28, "sym": "Ni", "zh": "鎳", "en": "Nickel", "mass": 58.693, "cat": "transition", "group": 10, "period": 4, "x": 10, "y": 4, "melt": 1455, "boil": 2913, "disc": 1751, "state": "固體", "uses": "不鏽鋼、電池、電鍍與硬幣", "fact": "地球核心含大量鎳鐵合金。", "detailed": true}, {"z": 29, "sym": "Cu", "zh": "銅", "en": "Copper", "mass": 63.546, "cat": "transition", "group": 11, "period": 4, "x": 11, "y": 4, "melt": 1085, "boil": 2562, "disc": 0, "state": "固體", "uses": "電線與馬達、管材、合金（青銅、黃銅）", "fact": "人類最早使用的金屬之一，導電性僅次於銀。", "detailed": true}, {"z": 30, "sym": "Zn", "zh": "鋅", "en": "Zinc", "mass": 65.38, "cat": "transition", "group": 12, "period": 4, "x": 12, "y": 4, "melt": 420, "boil": 907, "disc": 1746, "state": "固體", "uses": "鍍鋅防鏽、黃銅、電池、防曬氧化鋅", "fact": "人體必需微量元素，與免疫功能有關。", "detailed": true}, {"z": 31, "sym": "Ga", "zh": "鎵", "en": "Gallium", "mass": 69.723, "cat": "post", "group": 13, "period": 4, "x": 13, "y": 4, "melt": 30, "boil": 2204, "disc": 1875, "state": "固體", "uses": "半導體（GaAs、GaN LED 與射頻晶片）", "fact": "熔點約 30°C，放在手心就會熔化。", "detailed": true}, {"z": 32, "sym": "Ge", "zh": "鍺", "en": "Germanium", "mass": 72.63, "cat": "metalloid", "group": 14, "period": 4, "x": 14, "y": 4, "melt": 938, "boil": 2833, "disc": 1886, "state": "固體", "uses": "早期電晶體、光纖與紅外光學、太陽能電池", "fact": "門得列夫曾預言其存在與性質。", "detailed": true}, {"z": 33, "sym": "As", "zh": "砷", "en": "Arsenic", "mass": 74.922, "cat": "metalloid", "group": 15, "period": 4, "x": 15, "y": 4, "melt": 817, "boil": null, "disc": 1250, "state": "固體", "uses": "半導體摻雜、木材防腐（受嚴格管制）", "fact": "歷史上著名的毒物，現用途受嚴格規範。", "detailed": true}, {"z": 34, "sym": "Se", "zh": "硒", "en": "Selenium", "mass": 78.971, "cat": "nonmetal", "group": 16, "period": 4, "x": 16, "y": 4, "melt": 221, "boil": 685, "disc": 1817, "state": "固體", "uses": "太陽能電池、影印機感光鼓、營養微量元素", "fact": "電導率會隨光照改變。", "detailed": true}, {"z": 35, "sym": "Br", "zh": "溴", "en": "Bromine", "mass": 79.904, "cat": "halogen", "group": 17, "period": 4, "x": 17, "y": 4, "melt": -7, "boil": 59, "disc": 1826, "state": "液體", "uses": "阻燃劑、藥物與染料中間體", "fact": "室溫下少數液態元素之一，深紅棕色且有刺激味。", "detailed": true}, {"z": 36, "sym": "Kr", "zh": "氪", "en": "Krypton", "mass": 83.798, "cat": "noble", "group": 18, "period": 4, "x": 18, "y": 4, "melt": -157, "boil": -153, "disc": 1898, "state": "氣體", "uses": "高亮度燈泡、雷射、隔熱玻璃", "fact": "名稱源自希臘文「隱藏」。", "detailed": true}, {"z": 37, "sym": "Rb", "zh": "銣", "en": "Rubidium", "mass": 85.468, "cat": "alkali", "group": 1, "period": 5, "x": 1, "y": 5, "melt": 39, "boil": 688, "disc": 1861, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 38, "sym": "Sr", "zh": "鍶", "en": "Strontium", "mass": 87.62, "cat": "alkaline", "group": 2, "period": 5, "x": 2, "y": 5, "melt": 777, "boil": 1382, "disc": 1790, "state": "固體", "uses": "煙火紅色火焰、陶瓷與玻璃", "fact": "鍶-90 是核試驗落塵中受關注的放射性同位素。", "detailed": true}, {"z": 39, "sym": "Y", "zh": "釔", "en": "Yttrium", "mass": 88.906, "cat": "transition", "group": 3, "period": 5, "x": 3, "y": 5, "melt": 1526, "boil": 3345, "disc": 1794, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 40, "sym": "Zr", "zh": "鋯", "en": "Zirconium", "mass": 91.224, "cat": "transition", "group": 4, "period": 5, "x": 4, "y": 5, "melt": 1855, "boil": 4409, "disc": 1789, "state": "固體", "uses": "核反應爐護套、陶瓷、人工鑽（立方氧化鋯）", "fact": "耐腐蝕且中子吸收低。", "detailed": true}, {"z": 41, "sym": "Nb", "zh": "鈮", "en": "Niobium", "mass": 92.906, "cat": "transition", "group": 5, "period": 5, "x": 5, "y": 5, "melt": 2477, "boil": 4744, "disc": 1801, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 42, "sym": "Mo", "zh": "鉬", "en": "Molybdenum", "mass": 95.95, "cat": "transition", "group": 6, "period": 5, "x": 6, "y": 5, "melt": 2623, "boil": 4639, "disc": 1781, "state": "固體", "uses": "高強度合金鋼、催化劑、酵素輔因子", "fact": "熔點高，火箭與渦輪零件常用。", "detailed": true}, {"z": 43, "sym": "Tc", "zh": "鎝", "en": "Technetium", "mass": 98.0, "cat": "transition", "group": 7, "period": 5, "x": 7, "y": 5, "melt": 2157, "boil": 4265, "disc": 1937, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 44, "sym": "Ru", "zh": "釕", "en": "Ruthenium", "mass": 101.07, "cat": "transition", "group": 8, "period": 5, "x": 8, "y": 5, "melt": 2334, "boil": 4150, "disc": 1844, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 45, "sym": "Rh", "zh": "銠", "en": "Rhodium", "mass": 102.91, "cat": "transition", "group": 9, "period": 5, "x": 9, "y": 5, "melt": 1964, "boil": 3695, "disc": 1803, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 46, "sym": "Pd", "zh": "鈀", "en": "Palladium", "mass": 106.42, "cat": "transition", "group": 10, "period": 5, "x": 10, "y": 5, "melt": 1555, "boil": 2963, "disc": 1803, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 47, "sym": "Ag", "zh": "銀", "en": "Silver", "mass": 107.87, "cat": "transition", "group": 11, "period": 5, "x": 11, "y": 5, "melt": 962, "boil": 2162, "disc": 0, "state": "固體", "uses": "珠寶與硬幣、電子接點、抗菌材料、攝影", "fact": "所有金屬中導電與導熱最佳。", "detailed": true}, {"z": 48, "sym": "Cd", "zh": "鎘", "en": "Cadmium", "mass": 112.41, "cat": "transition", "group": 12, "period": 5, "x": 12, "y": 5, "melt": 321, "boil": 767, "disc": 1817, "state": "固體", "uses": "鎳鎘電池（逐步淘汰）、顏料", "fact": "毒性高，日本痛痛病與鎘污染有關。", "detailed": true}, {"z": 49, "sym": "In", "zh": "銦", "en": "Indium", "mass": 114.82, "cat": "post", "group": 13, "period": 5, "x": 13, "y": 5, "melt": 157, "boil": 2072, "disc": 1863, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 50, "sym": "Sn", "zh": "錫", "en": "Tin", "mass": 118.71, "cat": "post", "group": 14, "period": 5, "x": 14, "y": 5, "melt": 232, "boil": 2602, "disc": 0, "state": "固體", "uses": "焊錫、馬口鐵（鍍錫鋼板）、青銅", "fact": "低溫下純錫會碎裂成粉，稱「錫疫」。", "detailed": true}, {"z": 51, "sym": "Sb", "zh": "銻", "en": "Antimony", "mass": 121.76, "cat": "metalloid", "group": 15, "period": 5, "x": 15, "y": 5, "melt": 631, "boil": 1587, "disc": 0, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 52, "sym": "Te", "zh": "碲", "en": "Tellurium", "mass": 127.6, "cat": "metalloid", "group": 16, "period": 5, "x": 16, "y": 5, "melt": 450, "boil": 988, "disc": 1783, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 53, "sym": "I", "zh": "碘", "en": "Iodine", "mass": 126.9, "cat": "halogen", "group": 17, "period": 5, "x": 17, "y": 5, "melt": 114, "boil": 184, "disc": 1811, "state": "固體", "uses": "消毒（碘酒、優碘）、甲狀腺荷爾蒙原料、食鹽加碘", "fact": "昇華時產生紫色蒸氣。", "detailed": true}, {"z": 54, "sym": "Xe", "zh": "氙", "en": "Xenon", "mass": 131.29, "cat": "noble", "group": 18, "period": 5, "x": 18, "y": 5, "melt": -112, "boil": -108, "disc": 1898, "state": "氣體", "uses": "高亮度車燈、太空船離子推進器、麻醉研究", "fact": "看似惰性，1962 年被證實能形成化合物。", "detailed": true}, {"z": 55, "sym": "Cs", "zh": "銫", "en": "Caesium", "mass": 132.91, "cat": "alkali", "group": 1, "period": 6, "x": 1, "y": 6, "melt": 28, "boil": 671, "disc": 1860, "state": "固體", "uses": "原子鐘（定義一秒）、光電管", "fact": "銫-133 的振盪頻率定義了國際單位制的一秒。", "detailed": true}, {"z": 56, "sym": "Ba", "zh": "鋇", "en": "Barium", "mass": 137.33, "cat": "alkaline", "group": 2, "period": 6, "x": 2, "y": 6, "melt": 727, "boil": 1897, "disc": 1808, "state": "固體", "uses": "鋇餐造影（硫酸鋇）、煙火綠色火焰、鑽井泥漿", "fact": "可溶性鋇鹽有毒，但硫酸鋇難溶而可用於造影。", "detailed": true}, {"z": 57, "sym": "La", "zh": "鑭", "en": "Lanthanum", "mass": 138.91, "cat": "lanth", "group": null, "period": 6, "x": 3, "y": 9, "melt": 920, "boil": 3464, "disc": 1839, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 58, "sym": "Ce", "zh": "鈰", "en": "Cerium", "mass": 140.12, "cat": "lanth", "group": null, "period": 6, "x": 4, "y": 9, "melt": 798, "boil": 3443, "disc": 1803, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 59, "sym": "Pr", "zh": "鐠", "en": "Praseodymium", "mass": 140.91, "cat": "lanth", "group": null, "period": 6, "x": 5, "y": 9, "melt": 931, "boil": 3520, "disc": 1841, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 60, "sym": "Nd", "zh": "釹", "en": "Neodymium", "mass": 144.24, "cat": "lanth", "group": null, "period": 6, "x": 6, "y": 9, "melt": 1024, "boil": 3074, "disc": 1885, "state": "固體", "uses": "釹磁鐵（最強永久磁鐵之一）、雷射", "fact": "耳機、電動車馬達都少不了釹磁鐵。", "detailed": true}, {"z": 61, "sym": "Pm", "zh": "鉕", "en": "Promethium", "mass": 145.0, "cat": "lanth", "group": null, "period": 6, "x": 7, "y": 9, "melt": 1042, "boil": 3000, "disc": 1945, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 62, "sym": "Sm", "zh": "釤", "en": "Samarium", "mass": 150.36, "cat": "lanth", "group": null, "period": 6, "x": 8, "y": 9, "melt": 1072, "boil": 1794, "disc": 1879, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 63, "sym": "Eu", "zh": "銪", "en": "Europium", "mass": 151.96, "cat": "lanth", "group": null, "period": 6, "x": 9, "y": 9, "melt": 822, "boil": 1529, "disc": 1901, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 64, "sym": "Gd", "zh": "釓", "en": "Gadolinium", "mass": 157.25, "cat": "lanth", "group": null, "period": 6, "x": 10, "y": 9, "melt": 1313, "boil": 3273, "disc": 1880, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 65, "sym": "Tb", "zh": "鋱", "en": "Terbium", "mass": 158.93, "cat": "lanth", "group": null, "period": 6, "x": 11, "y": 9, "melt": 1356, "boil": 3230, "disc": 1843, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 66, "sym": "Dy", "zh": "鏑", "en": "Dysprosium", "mass": 162.5, "cat": "lanth", "group": null, "period": 6, "x": 12, "y": 9, "melt": 1407, "boil": 2567, "disc": 1886, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 67, "sym": "Ho", "zh": "鈥", "en": "Holmium", "mass": 164.93, "cat": "lanth", "group": null, "period": 6, "x": 13, "y": 9, "melt": 1474, "boil": 2700, "disc": 1878, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 68, "sym": "Er", "zh": "鉺", "en": "Erbium", "mass": 167.26, "cat": "lanth", "group": null, "period": 6, "x": 14, "y": 9, "melt": 1529, "boil": 2868, "disc": 1843, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 69, "sym": "Tm", "zh": "銩", "en": "Thulium", "mass": 168.93, "cat": "lanth", "group": null, "period": 6, "x": 15, "y": 9, "melt": 1545, "boil": 1950, "disc": 1879, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 70, "sym": "Yb", "zh": "鐿", "en": "Ytterbium", "mass": 173.05, "cat": "lanth", "group": null, "period": 6, "x": 16, "y": 9, "melt": 824, "boil": 1196, "disc": 1878, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 71, "sym": "Lu", "zh": "鑥", "en": "Lutetium", "mass": 174.97, "cat": "lanth", "group": null, "period": 6, "x": 17, "y": 9, "melt": 1663, "boil": 3402, "disc": 1907, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 72, "sym": "Hf", "zh": "鉿", "en": "Hafnium", "mass": 178.49, "cat": "transition", "group": 4, "period": 6, "x": 4, "y": 6, "melt": 2233, "boil": 4603, "disc": 1923, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 73, "sym": "Ta", "zh": "鉭", "en": "Tantalum", "mass": 180.95, "cat": "transition", "group": 5, "period": 6, "x": 5, "y": 6, "melt": 3017, "boil": 5458, "disc": 1802, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 74, "sym": "W", "zh": "鎢", "en": "Tungsten", "mass": 183.84, "cat": "transition", "group": 6, "period": 6, "x": 6, "y": 6, "melt": 3422, "boil": 5555, "disc": 1783, "state": "固體", "uses": "燈絲、切削工具（碳化鎢）、高溫零件", "fact": "熔點最高的金屬，約 3422°C。", "detailed": true}, {"z": 75, "sym": "Re", "zh": "錸", "en": "Rhenium", "mass": 186.21, "cat": "transition", "group": 7, "period": 6, "x": 7, "y": 6, "melt": 3186, "boil": 5596, "disc": 1925, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 76, "sym": "Os", "zh": "鋨", "en": "Osmium", "mass": 190.23, "cat": "transition", "group": 8, "period": 6, "x": 8, "y": 6, "melt": 3033, "boil": 5012, "disc": 1803, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 77, "sym": "Ir", "zh": "銥", "en": "Iridium", "mass": 192.22, "cat": "transition", "group": 9, "period": 6, "x": 9, "y": 6, "melt": 2446, "boil": 4428, "disc": 1803, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 78, "sym": "Pt", "zh": "鉑", "en": "Platinum", "mass": 195.08, "cat": "transition", "group": 10, "period": 6, "x": 10, "y": 6, "melt": 1768, "boil": 3825, "disc": 1735, "state": "固體", "uses": "汽車觸媒轉化器、珠寶、抗癌藥物順鉑、燃料電池催化", "fact": "化學性質極安定，常被稱為「白金」。", "detailed": true}, {"z": 79, "sym": "Au", "zh": "金", "en": "Gold", "mass": 196.97, "cat": "transition", "group": 11, "period": 6, "x": 11, "y": 6, "melt": 1064, "boil": 2856, "disc": 0, "state": "固體", "uses": "珠寶與儲備、電子接點、牙科材料", "fact": "延展性極佳，1 克金可拉成數公里細絲。", "detailed": true}, {"z": 80, "sym": "Hg", "zh": "汞", "en": "Mercury", "mass": 200.59, "cat": "transition", "group": 12, "period": 6, "x": 12, "y": 6, "melt": -39, "boil": 357, "disc": 0, "state": "液體", "uses": "溫度計與血壓計（逐步淘汰）、螢光燈", "fact": "室溫液態金屬，但蒸氣有毒，現多被替代。", "detailed": true}, {"z": 81, "sym": "Tl", "zh": "鉈", "en": "Thallium", "mass": 204.38, "cat": "post", "group": 13, "period": 6, "x": 13, "y": 6, "melt": 304, "boil": 1473, "disc": 1861, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 82, "sym": "Pb", "zh": "鉛", "en": "Lead", "mass": 207.2, "cat": "post", "group": 14, "period": 6, "x": 14, "y": 6, "melt": 327, "boil": 1749, "disc": 0, "state": "固體", "uses": "鉛酸電池、輻射屏蔽、合金", "fact": "毒性明確，含鉛汽油與油漆已在多數國家禁用。", "detailed": true}, {"z": 83, "sym": "Bi", "zh": "鉍", "en": "Bismuth", "mass": 208.98, "cat": "post", "group": 15, "period": 6, "x": 15, "y": 6, "melt": 271, "boil": 1564, "disc": 1753, "state": "固體", "uses": "胃藥（次水楊酸鉍）、低熔點合金、無鉛材料", "fact": "放射性極弱，半衰期比宇宙年齡長得多。", "detailed": true}, {"z": 84, "sym": "Po", "zh": "釙", "en": "Polonium", "mass": 209.0, "cat": "post", "group": 16, "period": 6, "x": 16, "y": 6, "melt": 254, "boil": 962, "disc": 1898, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 85, "sym": "At", "zh": "砈", "en": "Astatine", "mass": 210.0, "cat": "halogen", "group": 17, "period": 6, "x": 17, "y": 6, "melt": 302, "boil": 337, "disc": 1940, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 86, "sym": "Rn", "zh": "氡", "en": "Radon", "mass": 222.0, "cat": "noble", "group": 18, "period": 6, "x": 18, "y": 6, "melt": -71, "boil": -62, "disc": 1900, "state": "氣體", "uses": "無實用用途，室內空氣品質監測對象", "fact": "放射性氣體，長期累積會增加肺癌風險，需通風。", "detailed": true}, {"z": 87, "sym": "Fr", "zh": "鍅", "en": "Francium", "mass": 223.0, "cat": "alkali", "group": 1, "period": 7, "x": 1, "y": 7, "melt": 27, "boil": 677, "disc": 1939, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 88, "sym": "Ra", "zh": "鐳", "en": "Radium", "mass": 226.0, "cat": "alkaline", "group": 2, "period": 7, "x": 2, "y": 7, "melt": 700, "boil": 1737, "disc": 1898, "state": "固體", "uses": "歷史上的夜光塗料與放射治療（已淘汰）", "fact": "居禮夫婦發現；夜光錶女工事件推動了輻射防護。", "detailed": true}, {"z": 89, "sym": "Ac", "zh": "錒", "en": "Actinium", "mass": 227.0, "cat": "act", "group": null, "period": 7, "x": 3, "y": 10, "melt": 1050, "boil": 3200, "disc": 1899, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 90, "sym": "Th", "zh": "釷", "en": "Thorium", "mass": 232.04, "cat": "act", "group": null, "period": 7, "x": 4, "y": 10, "melt": 1750, "boil": 4788, "disc": 1829, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 91, "sym": "Pa", "zh": "鏷", "en": "Protactinium", "mass": 231.04, "cat": "act", "group": null, "period": 7, "x": 5, "y": 10, "melt": 1568, "boil": 4027, "disc": 1913, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 92, "sym": "U", "zh": "鈾", "en": "Uranium", "mass": 238.03, "cat": "act", "group": null, "period": 7, "x": 6, "y": 10, "melt": 1132, "boil": 4131, "disc": 1789, "state": "固體", "uses": "核能發電燃料、放射性定年", "fact": "鈾-235 可進行核分裂鏈鎖反應。", "detailed": true}, {"z": 93, "sym": "Np", "zh": "錼", "en": "Neptunium", "mass": 237.0, "cat": "act", "group": null, "period": 7, "x": 7, "y": 10, "melt": 639, "boil": 4174, "disc": 1940, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 94, "sym": "Pu", "zh": "鈽", "en": "Plutonium", "mass": 244.0, "cat": "act", "group": null, "period": 7, "x": 8, "y": 10, "melt": 640, "boil": 3228, "disc": 1940, "state": "固體", "uses": "核武與太空探測器放射性電源（鈽-238）", "fact": "航海家號等深空探測器靠鈽電池供電數十年。", "detailed": true}, {"z": 95, "sym": "Am", "zh": "鋂", "en": "Americium", "mass": 243.0, "cat": "act", "group": null, "period": 7, "x": 9, "y": 10, "melt": 1176, "boil": 2607, "disc": 1944, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 96, "sym": "Cm", "zh": "鋦", "en": "Curium", "mass": 247.0, "cat": "act", "group": null, "period": 7, "x": 10, "y": 10, "melt": 1340, "boil": 3110, "disc": 1944, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 97, "sym": "Bk", "zh": "鉳", "en": "Berkelium", "mass": 247.0, "cat": "act", "group": null, "period": 7, "x": 11, "y": 10, "melt": 986, "boil": 2627, "disc": 1949, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 98, "sym": "Cf", "zh": "鉲", "en": "Californium", "mass": 251.0, "cat": "act", "group": null, "period": 7, "x": 12, "y": 10, "melt": 900, "boil": 1470, "disc": 1950, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 99, "sym": "Es", "zh": "鑀", "en": "Einsteinium", "mass": 252.0, "cat": "act", "group": null, "period": 7, "x": 13, "y": 10, "melt": 860, "boil": 1260, "disc": 1952, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 100, "sym": "Fm", "zh": "鐨", "en": "Fermium", "mass": 257.0, "cat": "act", "group": null, "period": 7, "x": 14, "y": 10, "melt": null, "boil": null, "disc": 1952, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 101, "sym": "Md", "zh": "鍆", "en": "Mendelevium", "mass": 258.0, "cat": "act", "group": null, "period": 7, "x": 15, "y": 10, "melt": null, "boil": null, "disc": 1955, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 102, "sym": "No", "zh": "鍩", "en": "Nobelium", "mass": 259.0, "cat": "act", "group": null, "period": 7, "x": 16, "y": 10, "melt": null, "boil": null, "disc": 1958, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 103, "sym": "Lr", "zh": "鐒", "en": "Lawrencium", "mass": 262.0, "cat": "act", "group": null, "period": 7, "x": 17, "y": 10, "melt": null, "boil": null, "disc": 1961, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 104, "sym": "Rf", "zh": "鑪", "en": "Rutherfordium", "mass": 267.0, "cat": "transition", "group": 4, "period": 7, "x": 4, "y": 7, "melt": null, "boil": null, "disc": 1969, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 105, "sym": "Db", "zh": "𨧀", "en": "Dubnium", "mass": 268.0, "cat": "transition", "group": 5, "period": 7, "x": 5, "y": 7, "melt": null, "boil": null, "disc": 1968, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 106, "sym": "Sg", "zh": "𨭎", "en": "Seaborgium", "mass": 269.0, "cat": "transition", "group": 6, "period": 7, "x": 6, "y": 7, "melt": null, "boil": null, "disc": 1974, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 107, "sym": "Bh", "zh": "𨨏", "en": "Bohrium", "mass": 270.0, "cat": "transition", "group": 7, "period": 7, "x": 7, "y": 7, "melt": null, "boil": null, "disc": 1981, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 108, "sym": "Hs", "zh": "𨭆", "en": "Hassium", "mass": 277.0, "cat": "transition", "group": 8, "period": 7, "x": 8, "y": 7, "melt": null, "boil": null, "disc": 1984, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 109, "sym": "Mt", "zh": "䥑", "en": "Meitnerium", "mass": 278.0, "cat": "transition", "group": 9, "period": 7, "x": 9, "y": 7, "melt": null, "boil": null, "disc": 1982, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 110, "sym": "Ds", "zh": "𨶬", "en": "Darmstadtium", "mass": 281.0, "cat": "transition", "group": 10, "period": 7, "x": 10, "y": 7, "melt": null, "boil": null, "disc": 1994, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 111, "sym": "Rg", "zh": "𬬭", "en": "Roentgenium", "mass": 282.0, "cat": "transition", "group": 11, "period": 7, "x": 11, "y": 7, "melt": null, "boil": null, "disc": 1994, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 112, "sym": "Cn", "zh": "鎶", "en": "Copernicium", "mass": 285.0, "cat": "transition", "group": 12, "period": 7, "x": 12, "y": 7, "melt": null, "boil": null, "disc": 1996, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 113, "sym": "Nh", "zh": "鉨", "en": "Nihonium", "mass": 286.0, "cat": "post", "group": 13, "period": 7, "x": 13, "y": 7, "melt": null, "boil": null, "disc": 2003, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 114, "sym": "Fl", "zh": "鈇", "en": "Flerovium", "mass": 289.0, "cat": "post", "group": 14, "period": 7, "x": 14, "y": 7, "melt": null, "boil": null, "disc": 1998, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 115, "sym": "Mc", "zh": "鏌", "en": "Moscovium", "mass": 290.0, "cat": "post", "group": 15, "period": 7, "x": 15, "y": 7, "melt": null, "boil": null, "disc": 2003, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 116, "sym": "Lv", "zh": "鉝", "en": "Livermorium", "mass": 293.0, "cat": "post", "group": 16, "period": 7, "x": 16, "y": 7, "melt": null, "boil": null, "disc": 2000, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 117, "sym": "Ts", "zh": "�", "en": "Tennessine", "mass": 294.0, "cat": "halogen", "group": 17, "period": 7, "x": 17, "y": 7, "melt": null, "boil": null, "disc": 2010, "state": "固體", "uses": "", "fact": "", "detailed": false}, {"z": 118, "sym": "Og", "zh": "鿫", "en": "Oganesson", "mass": 294.0, "cat": "noble", "group": 18, "period": 7, "x": 18, "y": 7, "melt": null, "boil": null, "disc": 2006, "state": "氣體", "uses": "", "fact": "", "detailed": false}];
+const CATS={alkali:{name:"鹼金屬",color:"#ff9e9e"},alkaline:{name:"鹼土金屬",color:"#ffc48f"},transition:{name:"過渡金屬",color:"#ffe08a"},post:{name:"後過渡金屬",color:"#b8e986"},metalloid:{name:"類金屬",color:"#7fe0c3"},nonmetal:{name:"非金屬",color:"#8fd0ff"},halogen:{name:"鹵素",color:"#c3a6ff"},noble:{name:"惰性氣體",color:"#ff9ed2"},lanth:{name:"鑭系",color:"#ffb3ba"},act:{name:"錒系",color:"#ff8fa3"}};
+const byZ={};ELEMENTS.forEach(e=>byZ[e.z]=e);
+const bySym={};ELEMENTS.forEach(e=>bySym[e.sym.toLowerCase()]=e);
+// electron configuration (Aufbau + common exceptions)
+const ORBITALS=[["1s",2],["2s",2],["2p",6],["3s",2],["3p",6],["4s",2],["3d",10],["4p",6],["5s",2],["4d",10],["5p",6],["6s",2],["4f",14],["5d",10],["6p",6],["7s",2],["5f",14],["6d",10],["7p",6]];
+const NOBLE=[[2,"He"],[10,"Ne"],[18,"Ar"],[36,"Kr"],[54,"Xe"],[86,"Rn"]];
+const EXCEPTIONS={24:"[Ar] 3d5 4s1",29:"[Ar] 3d10 4s1",41:"[Kr] 4d4 5s1",42:"[Kr] 4d5 5s1",44:"[Kr] 4d7 5s1",45:"[Kr] 4d8 5s1",46:"[Kr] 4d10",47:"[Kr] 4d10 5s1",57:"[Xe] 5d1 6s2",58:"[Xe] 4f1 5d1 6s2",64:"[Xe] 4f7 5d1 6s2",78:"[Xe] 4f14 5d9 6s1",79:"[Xe] 4f14 5d10 6s1",89:"[Rn] 6d1 7s2",90:"[Rn] 6d2 7s2",91:"[Rn] 5f2 6d1 7s2",92:"[Rn] 5f3 6d1 7s2",93:"[Rn] 5f4 6d1 7s2",96:"[Rn] 5f7 6d1 7s2"};
+function fullConfig(z){
+  let rest=z,out=[];
+  for(const [name,cap] of ORBITALS){if(rest<=0)break;const n=Math.min(cap,rest);out.push([name,n]);rest-=n;}
+  return out;
+}
+function electronConfig(z){
+  if(EXCEPTIONS[z])return EXCEPTIONS[z];
+  let core=null;for(const [n,s] of NOBLE)if(z>n)core=[n,s];
+  const parts=fullConfig(z);
+  if(!core)return parts.map(p=>p[0]+p[1]).join(" ");
+  let skip=core[0],tail=[];
+  for(const [name,n] of parts){if(skip>=n){skip-=n;continue;}tail.push(name+(n-skip));skip=0;}
+  return "["+core[1]+"] "+tail.join(" ");
+}
+function shells(z){
+  // parse full configuration (expanding noble core / exceptions)
+  let cfg;
+  if(EXCEPTIONS[z]){
+    const m=EXCEPTIONS[z].match(/^\[(\w+)\]\s*(.*)$/);
+    const coreZ=bySym[m[1].toLowerCase()].z;
+    cfg=fullConfig(coreZ).map(p=>p.slice());
+    m[2].split(/\s+/).filter(Boolean).forEach(t=>{const mm=t.match(/^(\d[spdf])(\d+)$/);cfg.push([mm[1],+mm[2]]);});
+  }else cfg=fullConfig(z);
+  const sh=[];
+  cfg.forEach(([name,n])=>{const lvl=+name[0];sh[lvl-1]=(sh[lvl-1]||0)+n;});
+  return sh.filter(x=>x>0);
+}
+function stateAt(e,temp){
+  if(e.melt==null&&e.boil==null)return "未知";
+  if(e.boil!=null&&temp>=e.boil)return "氣體";
+  if(e.melt!=null&&temp>=e.melt)return "液體";
+  if(e.melt==null)return "未知";
+  return "固體";
+}
+let activeCat=null,query="",selected=26,tempC=25,tempMode=false;
+const $=id=>document.getElementById(id);
+const grid=$("grid"),legend=$("legend");
+Object.entries(CATS).forEach(([key,c])=>{
+  const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=c.name;
+  b.style.background=c.color;b.dataset.cat=key;b.setAttribute("aria-pressed","false");
+  b.onclick=()=>{activeCat=(activeCat===key?null:key);render();};
+  legend.appendChild(b);
+});
+function matches(e){
+  if(activeCat&&e.cat!==activeCat)return false;
+  if(!query)return true;
+  const q=query.trim().toLowerCase();if(!q)return true;
+  if(bySym[q])return e.sym.toLowerCase()===q; // exact symbol search wins (Fe != Fermium)
+  return e.sym.toLowerCase().startsWith(q)||e.zh.includes(query.trim())||e.en.toLowerCase().includes(q)||String(e.z)===q;
+}
+function search(q){query=q||"";$("search").value=query;render();return ELEMENTS.filter(matches);}
+function filterByCategory(cat){activeCat=cat||null;render();return ELEMENTS.filter(matches);}
+const STATE_COLORS={"固體":"#8fd0ff","液體":"#ffd166","氣體":"#ff9ed2","未知":"#5a648f"};
+function render(){
+  document.querySelectorAll(".chip").forEach(ch=>ch.setAttribute("aria-pressed",String(ch.dataset.cat===activeCat)));
+  grid.innerHTML="";
+  const frag=document.createDocumentFragment();
+  // placeholders for f-block in main table
+  const ph1=document.createElement("div");ph1.className="placeholder";ph1.textContent="57–71 鑭系 ↓";ph1.style.gridColumn="3";ph1.style.gridRow="6";
+  const ph2=document.createElement("div");ph2.className="placeholder";ph2.textContent="89–103 錒系 ↓";ph2.style.gridColumn="3";ph2.style.gridRow="7";
+  frag.appendChild(ph1);frag.appendChild(ph2);
+  const label=document.createElement("div");label.className="gaplabel";label.textContent="f 區（鑭系與錒系，獨立列）";label.style.gridRow="8";frag.appendChild(label);
+  let shown=0;const counts={"固體":0,"液體":0,"氣體":0,"未知":0};
+  ELEMENTS.forEach(e=>{
+    const st=stateAt(e,tempC);counts[st]++;
+    const b=document.createElement("button");b.type="button";b.className="el";b.dataset.z=e.z;
+    b.style.gridColumn=e.x;b.style.gridRow=e.y;
+    b.style.background=tempMode?STATE_COLORS[st]:CATS[e.cat].color;
+    const ok=matches(e);if(ok)shown++;else b.classList.add("dim");
+    if(query&&ok)b.classList.add("hit");
+    if(e.z===selected)b.classList.add("selected");
+    b.title=e.zh+" "+e.sym+"（"+CATS[e.cat].name+"，"+tempC+"°C 為"+st+"）";
+    b.innerHTML='<span class="z">'+e.z+'</span><div class="sym">'+e.sym+'</div><div class="zh">'+e.zh+'</div><div class="mass">'+e.mass+'</div>';
+    b.onclick=()=>selectElement(e.z);
+    frag.appendChild(b);
+  });
+  grid.appendChild(frag);
+  $("count").textContent="顯示 "+shown+" / 118 個元素"+(activeCat?"・"+CATS[activeCat].name:"");
+  $("tempVal").textContent=tempC+"°C";
+  $("stateCounts").innerHTML=Object.keys(counts).map(s=>'<span><span class="dot" style="background:'+STATE_COLORS[s]+'"></span>'+s+" "+counts[s]+" 個</span>").join("")
+    +'<span class="muted">（'+tempC+'°C，常壓估算）</span>';
+}
+function fmt(v,suffix){return v==null?"未知":v+(suffix||"");}
+function shellSVG(e){
+  const sh=shells(e.z),cx=140,cy=140;let s='<svg viewBox="0 0 280 280" role="img" aria-label="'+e.zh+'電子殼層圖">';
+  sh.forEach((n,i)=>{
+    const r=34+i*15;
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#4a5796" stroke-width="1.5"/>';
+    for(let k=0;k<n;k++){const a=(2*Math.PI*k/n)-Math.PI/2;
+      s+='<circle cx="'+(cx+r*Math.cos(a)).toFixed(1)+'" cy="'+(cy+r*Math.sin(a)).toFixed(1)+'" r="4.5" fill="#ffd166" stroke="#0b1020"/>';
+    }
+  });
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="24" fill="'+CATS[e.cat].color+'"/><text x="'+cx+'" y="'+(cy+7)+'" text-anchor="middle" font-size="19" font-weight="800" fill="#12152a">'+e.sym+'</text></svg>';
+  return s;
+}
+function basicText(e){
+  if(e.detailed)return {uses:e.uses,fact:e.fact};
+  return {uses:"屬於"+CATS[e.cat].name+"，多用於研究、合金或特殊材料（視元素而定）。",
+    fact:e.z>92?"人工合成的超重／錒系元素，自然界幾乎不存在，性質多為預測。":"第 "+e.period+" 週期"+(e.group?"、第 "+e.group+" 族":"（f 區）")+"元素，詳細用途可查專業資料庫。"};
+}
+function selectElement(z){
+  const e=byZ[z];if(!e)return null;selected=z;render();
+  const t=basicText(e),sh=shells(z);
+  $("detail").innerHTML=
+   '<div><div class="bigbox" style="background:'+CATS[e.cat].color+'"><div>'+e.z+'</div><div class="sym">'+e.sym+'</div><div class="zh">'+e.zh+'</div><div class="en">'+e.en+'</div><div>'+e.mass+'</div></div>'
+   +'<div class="shellwrap">'+shellSVG(e)+'<p class="muted">電子殼層：'+sh.join("、")+'（共 '+sh.reduce((a,b)=>a+b,0)+' 個電子）</p></div></div>'
+   +'<div><table>'
+   +'<tr><th>分類</th><td>'+CATS[e.cat].name+'</td></tr>'
+   +'<tr><th>族／週期</th><td>'+(e.group?"第 "+e.group+" 族":"f 區（無族號）")+'・第 '+e.period+' 週期</td></tr>'
+   +'<tr><th>原子序／原子量</th><td>'+e.z+'／'+e.mass+(e.z>=93?"（括號質量數近似）":"")+'</td></tr>'
+   +'<tr><th>電子組態</th><td>'+electronConfig(z)+'</td></tr>'
+   +'<tr><th>常溫常壓狀態</th><td>'+e.state+'（目前滑桿 '+tempC+'°C：'+stateAt(e,tempC)+'）</td></tr>'
+   +'<tr><th>熔點／沸點</th><td>'+fmt(e.melt,"°C")+'／'+fmt(e.boil,"°C")+'</td></tr>'
+   +'<tr><th>發現年份</th><td>'+(e.disc===0?"古代已知":e.disc+" 年")+'</td></tr>'
+   +'<tr><th>主要用途</th><td>'+t.uses+'</td></tr>'
+   +'<tr><th>小知識</th><td>'+t.fact+'</td></tr>'
+   +'</table></div>';
+  return e;
+}
+function fillSelect(sel,val){
+  sel.innerHTML=ELEMENTS.map(e=>'<option value="'+e.z+'">'+e.z+" "+e.sym+" "+e.zh+"</option>").join("");
+  sel.value=val;
+}
+function compare(a,b){
+  const A=byZ[a],B=byZ[b];if(!A||!B)return null;
+  const rows=[["符號／名稱",A.sym+" "+A.zh+"（"+A.en+"）",B.sym+" "+B.zh+"（"+B.en+"）"],
+   ["原子序",A.z,B.z],["原子量",A.mass,B.mass],["分類",CATS[A.cat].name,CATS[B.cat].name],
+   ["族／週期",(A.group||"f 區")+"／"+A.period,(B.group||"f 區")+"／"+B.period],
+   ["電子組態",electronConfig(A.z),electronConfig(B.z)],
+   ["常溫狀態",A.state,B.state],["熔點",fmt(A.melt,"°C"),fmt(B.melt,"°C")],["沸點",fmt(A.boil,"°C"),fmt(B.boil,"°C")],
+   ["發現",A.disc===0?"古代":A.disc,B.disc===0?"古代":B.disc]];
+  $("compareOut").innerHTML="<table><tr><th>項目</th><td><strong>"+A.sym+"</strong></td><td><strong>"+B.sym+"</strong></td></tr>"
+    +rows.map(r=>"<tr><th>"+r[0]+"</th><td>"+r[1]+"</td><td>"+r[2]+"</td></tr>").join("")+"</table>"
+    +'<p class="muted">原子量差：'+Math.abs(A.mass-B.mass).toFixed(3)+'；原子序差：'+Math.abs(A.z-B.z)+'。</p>';
+  return {a:A,b:B,rows:rows};
+}
+fillSelect($("cmpA"),26);fillSelect($("cmpB"),29);
+$("cmpA").onchange=$("cmpB").onchange=()=>compare(+$("cmpA").value,+$("cmpB").value);
+// quiz
+let quiz={score:0,total:0,current:null,answered:false};
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function newQuiz(mode){
+  mode=mode||$("quizMode").value;
+  const pool=ELEMENTS.slice(0,40);
+  const answer=pool[Math.floor(Math.random()*pool.length)];
+  const others=shuffle(pool.filter(e=>e.z!==answer.z)).slice(0,3);
+  const options=shuffle([answer].concat(others));
+  let q;
+  if(mode==="sym2name")q="元素符號「"+answer.sym+"」的中文名稱是？";
+  else if(mode==="name2sym")q="「"+answer.zh+"」（"+answer.en+"）的元素符號是？";
+  else q="元素「"+answer.sym+" "+answer.zh+"」的原子序是？";
+  quiz.current={mode:mode,answer:answer,options:options,question:q};quiz.answered=false;
+  const label=e=>mode==="sym2name"?e.zh+"（"+e.en+"）":mode==="name2sym"?e.sym:String(e.z);
+  $("quizBox").innerHTML="<p><strong>"+q+"</strong></p><div class='opts'>"
+    +options.map(e=>'<button type="button" data-quiz-z="'+e.z+'">'+label(e)+"</button>").join("")+"</div><p class='muted' id='quizMsg'></p>";
+  document.querySelectorAll("[data-quiz-z]").forEach(btn=>btn.onclick=()=>answerQuiz(+btn.dataset.quizZ));
+  return quiz.current;
+}
+function answerQuiz(z){
+  if(!quiz.current||quiz.answered)return null;
+  quiz.answered=true;quiz.total++;
+  const correct=z===quiz.current.answer.z;if(correct)quiz.score++;
+  document.querySelectorAll("[data-quiz-z]").forEach(btn=>{
+    if(+btn.dataset.quizZ===quiz.current.answer.z)btn.classList.add("correct");
+    else if(+btn.dataset.quizZ===z)btn.classList.add("wrong");
+    btn.disabled=true;
+  });
+  $("quizScore").textContent="得分 "+quiz.score+" / "+quiz.total;
+  const a=quiz.current.answer;
+  $("quizMsg").textContent=(correct?"✅ 答對了！":"❌ 答錯了。")+" "+a.sym+" 是"+a.zh+"，原子序 "+a.z+"，"+CATS[a.cat].name+"。";
+  return correct;
+}
+$("quizStart").onclick=()=>newQuiz();
+$("search").addEventListener("input",e=>{query=e.target.value;render();});
+$("clearBtn").onclick=()=>{query="";activeCat=null;$("search").value="";render();};
+$("temp").addEventListener("input",e=>{tempC=+e.target.value;render();});
+document.querySelectorAll("[data-temp]").forEach(b=>b.onclick=()=>{tempC=+b.dataset.temp;$("temp").value=tempC;render();});
+$("tempMode").addEventListener("change",e=>{tempMode=e.target.checked;render();});
+function setTemp(t){tempC=t;$("temp").value=t;render();return tempC;}
+render();selectElement(26);compare(26,29);
+window.__app={elements:ELEMENTS,categories:CATS,byZ:byZ,search:search,filterByCategory:filterByCategory,
+ stateAt:stateAt,electronConfig:electronConfig,shells:shells,selectElement:selectElement,compare:compare,
+ newQuiz:newQuiz,answerQuiz:answerQuiz,quiz:quiz,setTemp:setTemp,
+ getState:()=>({activeCat:activeCat,query:query,selected:selected,tempC:tempC,tempMode:tempMode})};
+</script></body></html>
